@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactNode } from 'react'
 import { AnimatePresence, m } from 'motion/react'
 import { ArrowRight, ChevronDown, Lightbulb } from 'lucide-react'
-import { FlowDiagram } from '@/components/DeepDive/FlowDiagram'
+import { FlowViewer } from '@/components/DeepDive/FlowViewer'
 import { tint } from '@/lib/colors'
 import type { MyStuffNote } from '@/types'
 
@@ -110,8 +110,8 @@ export function FieldNote({
                 <div>
                   <SlotLabel>Flow</SlotLabel>
                   <div className="rounded-[4px] border border-border bg-bg p-3 overflow-x-auto">
-                    <div className="min-w-[340px] max-w-[460px]">
-                      <FlowDiagram spec={note.diagram} title={note.term} reduced={reduced} />
+                    <div className="min-w-[400px] max-w-[520px]">
+                      <FlowViewer spec={note.diagram} title={note.term} reduced={reduced} />
                     </div>
                   </div>
                 </div>

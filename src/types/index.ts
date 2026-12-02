@@ -60,12 +60,29 @@ export interface HighlightItem {
 
 export type Tone = 'primary' | 'green' | 'red' | 'gold' | 'purple' | 'muted'
 
+export type FlowIcon =
+  | 'box'
+  | 'bolt'
+  | 'check'
+  | 'x'
+  | 'warn'
+  | 'sparkle'
+  | 'db'
+  | 'user'
+  | 'cloud'
+  | 'lock'
+  | 'clock'
+  | 'mail'
+  | 'code'
+  | 'layers'
+
 export interface FlowNode {
   id: string
   label: string
   col: number
   row: number
   tone?: Tone
+  icon?: FlowIcon
 }
 
 export interface FlowEdge {
@@ -75,6 +92,8 @@ export interface FlowEdge {
   tone?: Tone
   dashed?: boolean
   back?: boolean
+  say?: string
+  why?: string
 }
 
 export interface FlowGroup {

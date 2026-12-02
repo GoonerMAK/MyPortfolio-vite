@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import type { KeyboardEvent } from 'react'
 import { AnimatePresence, m } from 'motion/react'
 import { Workflow } from 'lucide-react'
-import { FlowDiagram } from '@/components/DeepDive/FlowDiagram'
+import { FlowViewer } from '@/components/DeepDive/FlowViewer'
 import { decisions, proudOf } from '@/data/highlights'
 import { skillColorMap, skillIconMap } from '@/data/skillIcons'
 import { useMediaQuery, usePrefersReducedMotion } from '@/hooks/useMediaQuery'
@@ -168,7 +168,7 @@ export function Highlights() {
           </div>
         )}
 
-        <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(360px,440px)] lg:gap-10">
+        <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(400px,520px)] lg:gap-10">
           <AnimatePresence mode="wait" initial={false}>
             <m.ol
               key={isDecisions ? `${tab.id}-${filter}` : tab.id}
@@ -214,7 +214,7 @@ export function Highlights() {
                     transition={{ duration: reduced ? 0 : 0.15 }}
                   >
                     {active?.diagram ? (
-                      <FlowDiagram spec={active.diagram} title={active.title} reduced={reduced} />
+                      <FlowViewer spec={active.diagram} title={active.title} reduced={reduced} />
                     ) : (
                       <p className="text-[13px] text-fg">No diagram for this item yet.</p>
                     )}
@@ -319,8 +319,8 @@ function HighlightRow({
             className="basis-full overflow-hidden"
           >
             <div className="rounded-[4px] border border-border bg-bg p-2 overflow-x-auto">
-              <div className="min-w-[340px]">
-                <FlowDiagram spec={diagram} title={item.title} reduced={reduced} />
+              <div className="min-w-[400px]">
+                <FlowViewer spec={diagram} title={item.title} reduced={reduced} />
               </div>
             </div>
           </m.div>
